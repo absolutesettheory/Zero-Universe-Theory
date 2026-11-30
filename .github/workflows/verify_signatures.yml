@@ -1,18 +1,41 @@
 name: Verify Z0 Signatures
+
 on:
   push:
-    paths: ['docs/**.md']
+    paths:
+      - "docs/**/*.md"
   pull_request:
-    paths: ['docs/**.md']
+    paths:
+      - "docs/**/*.md"
+
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: |
-          for f in docs/*.md; do
-            if [ "$(basename "$f")" = "INDEX.md" ]; then continue; fi
-            python scripts/verify.py "$f" || exit 1
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Verify Z0 signatures
+        run: |
+          set -euo pipefail
+
+          for file in docs/*.md; do
+            [ -e "$file" ] || continue
+
+            if [[ "$(basename "$file")" == "INDEX.md" ]]; then
+              continue
+            fi
+
+            python scripts/verify.py "$file"
           done
