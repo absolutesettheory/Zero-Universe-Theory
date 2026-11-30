@@ -1,0 +1,26 @@
+# ==============================================================================
+# GitHub Repository Sponsorship & Multi-Scale Resource Allocation (.github/FUNDING.yml)
+# Author: Christopher Thomas Ronio
+# Logic Basis: MultiScaleCouplingEngine (15-step evolution, dt=0.1, seed=42)
+# Equilibrium Diagnostics (t=15):
+#   - Status:              BREAKDOWN (Scale Coupling Active)
+#   - Max Coarse Gradient: 0.6465 (threshold <= 0.2500 | EXCEEDED)
+#   - Subgrid Variance:    0.0029 (threshold <= 0.0150 | WITHIN BOUNDS)
+#   - Boundary Inflow Flux:0.4767 (threshold <= 0.4000 | EXCEEDED)
+# Coarse-Grained Block Weights (sigma_2): [0.0606, 0.0213, 0.0475, 0.1702, 0.1714, 0.1718, 0.1720, 0.1851]
+# ==============================================================================
+
+github: [absolutesettheory, littlerockarkansas, yaoming-dynasty]
+patreon: # Replace with Patreon username if active
+open_collective: # Replace with Open Collective slug if active
+ko_fi: # Replace with Ko-fi username if active
+tidelift: # Replace with Tidelift package name if active
+community_bridge: # Replace with LFX Mentorship / Community Bridge project slug
+liberapay: # Replace with Liberapay username if active
+issuehunt: # Replace with IssueHunt username if active
+otechie: # Replace with Otechie username if active
+lfx_crowdfunding: # Replace with LFX Crowdfunding project slug
+custom:
+  - "https://github.com/sponsors/absolutesettheory"
+  - "https://github.com/sponsors/littlerockarkansas"
+  - "https://github.com/sponsors/yaoming-dynasty"
